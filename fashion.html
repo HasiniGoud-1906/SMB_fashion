@@ -1,0 +1,1363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUREL | Modern Wardrobe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+  --black:#1b1a17;
+  --gold:#b69a67;
+  --cream:#f6f3ed;
+  --white:#fffefa;
+  --gray:#77736b;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--white);
+  color:var(--black);
+}
+
+a { text-decoration:none;color:inherit; }
+button { cursor:pointer;font-family:inherit; }
+
+.announcement {
+  background:var(--black);
+  color:white;
+  text-align:center;
+  padding:10px;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+header {
+  height:80px;
+  padding:0 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--white);
+  position:sticky;
+  top:0;
+  z-index:10;
+  border-bottom:1px solid #eee;
+}
+
+.logo {
+  font:600 29px 'Playfair Display',serif;
+  letter-spacing:5px;
+}
+
+nav {
+  display:flex;
+  gap:25px;
+}
+
+nav a {
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+nav a:hover { color:var(--gold); }
+
+.header-icons {
+  display:flex;
+  gap:18px;
+}
+
+.header-icons button {
+  background:none;
+  border:0;
+  font-size:18px;
+  position:relative;
+}
+
+#cartCount {
+  position:absolute;
+  top:-9px;
+  right:-10px;
+  background:var(--gold);
+  color:white;
+  border-radius:50%;
+  padding:3px 6px;
+  font-size:10px;
+}
+
+.menu-btn { display:none; }
+
+.hero {
+  height:650px;
+  position:relative;
+  color:white;
+  display:flex;
+  align-items:center;
+  padding:10%;
+  background:
+    linear-gradient(90deg,#0009,transparent),
+    url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2000&q=85')
+    center/cover;
+}
+
+.hero-content { max-width:500px; }
+
+.hero h1 {
+  font:500 clamp(48px,7vw,85px)/1.1 'Playfair Display',serif;
+  margin:20px 0;
+}
+
+.hero p {
+  line-height:1.8;
+  margin-bottom:25px;
+  color:#eee;
+}
+
+.btn {
+  display:inline-block;
+  padding:15px 27px;
+  background:var(--black);
+  color:white;
+  border:1px solid var(--black);
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-size:11px;
+  transition:.3s;
+}
+
+.btn:hover {
+  background:transparent;
+  color:var(--black);
+}
+
+.hero .btn {
+  background:white;
+  color:var(--black);
+  border-color:white;
+}
+
+.hero .btn:hover {
+  background:transparent;
+  color:white;
+}
+
+section { padding:85px 7%; }
+
+.section-heading {
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.section-heading small {
+  color:var(--gold);
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.section-heading h2 {
+  font:40px 'Playfair Display',serif;
+  margin:15px 0;
+}
+
+.section-heading p {
+  color:var(--gray);
+}
+
+.collections {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.collection {
+  height:400px;
+  position:relative;
+  overflow:hidden;
+}
+
+.collection img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+
+.collection:hover img {
+  transform:scale(1.06);
+}
+
+.collection-text {
+  position:absolute;
+  bottom:25px;
+  left:25px;
+  color:white;
+}
+
+.collection-text h3 {
+  font:30px 'Playfair Display',serif;
+  margin-bottom:10px;
+}
+
+.collection-text a {
+  border-bottom:1px solid white;
+  padding-bottom:5px;
+  font-size:11px;
+  text-transform:uppercase;
+}
+
+.shop {
+  background:var(--cream);
+}
+
+.filters {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:30px;
+}
+
+.filter-btn {
+  background:transparent;
+  border:1px solid #ccc;
+  padding:10px 18px;
+  font-size:11px;
+  text-transform:uppercase;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background:var(--black);
+  color:white;
+}
+
+.toolbar {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:25px;
+}
+
+.toolbar input,
+.toolbar select {
+  padding:12px;
+  border:1px solid #ccc;
+  background:transparent;
+}
+
+.toolbar input { flex:1; }
+
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px 16px;
+}
+
+.product-card {
+  background:white;
+}
+
+.product-image {
+  height:320px;
+  position:relative;
+  overflow:hidden;
+  background:#eee;
+}
+
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+
+.product-card:hover img {
+  transform:scale(1.05);
+}
+
+.wishlist {
+  position:absolute;
+  top:12px;
+  right:12px;
+  border:0;
+  background:white;
+  border-radius:50%;
+  width:35px;
+  height:35px;
+}
+
+.wishlist.active { color:#b45b55; }
+
+.quick {
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  right:10px;
+  padding:12px;
+  border:0;
+  background:white;
+  text-transform:uppercase;
+  font-size:10px;
+}
+
+.product-info { padding:15px 5px; }
+
+.product-info small {
+  color:var(--gray);
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.product-info h3 {
+  font:18px 'Playfair Display',serif;
+  margin:8px 0;
+}
+
+.rating { color:var(--gold);font-size:12px; }
+
+.price-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:12px;
+}
+
+.price { font-weight:600; }
+
+.old-price {
+  color:#999;
+  text-decoration:line-through;
+  font-size:11px;
+}
+
+.add-cart {
+  background:var(--black);
+  color:white;
+  border:0;
+  width:35px;
+  height:35px;
+}
+
+.promo {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#e9e2d7;
+}
+
+.promo img {
+  width:100%;
+  height:450px;
+  object-fit:cover;
+}
+
+.promo-content {
+  padding:60px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.promo-content h2 {
+  font:45px 'Playfair Display',serif;
+  margin:20px 0;
+}
+
+.promo-content p {
+  line-height:1.8;
+  color:var(--gray);
+  margin-bottom:25px;
+}
+
+.about {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+
+.about img {
+  width:100%;
+  height:450px;
+  object-fit:cover;
+}
+
+.about h2 {
+  font:42px 'Playfair Display',serif;
+  margin:20px 0;
+}
+
+.about p {
+  line-height:2;
+  color:var(--gray);
+  margin-bottom:20px;
+}
+
+.testimonials { background:var(--cream); }
+
+.testimonial-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.testimonial {
+  background:white;
+  padding:30px;
+  line-height:1.8;
+}
+
+.testimonial p {
+  margin:15px 0;
+  color:var(--gray);
+}
+
+.newsletter {
+  text-align:center;
+  background:var(--black);
+  color:white;
+}
+
+.newsletter h2 {
+  font:40px 'Playfair Display',serif;
+  margin:15px;
+}
+
+.newsletter p { color:#ccc; }
+
+.newsletter form {
+  margin:25px auto;
+  display:flex;
+  max-width:450px;
+}
+
+.newsletter input {
+  flex:1;
+  padding:15px;
+  border:0;
+  min-width:0;
+}
+
+.newsletter button {
+  background:var(--gold);
+  color:white;
+  border:0;
+  padding:15px;
+}
+
+.contact {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+}
+
+.contact h2 {
+  font:42px 'Playfair Display',serif;
+  margin-bottom:20px;
+}
+
+.contact p {
+  color:var(--gray);
+  line-height:2;
+}
+
+.contact form {
+  display:grid;
+  gap:15px;
+}
+
+.contact input,
+.contact textarea {
+  padding:14px;
+  border:1px solid #ddd;
+  font-family:inherit;
+}
+
+.contact textarea {
+  height:120px;
+  resize:vertical;
+}
+
+footer {
+  background:var(--black);
+  color:white;
+  padding:55px 7% 25px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:30px;
+}
+
+footer h3 {
+  font:25px 'Playfair Display',serif;
+  margin-bottom:20px;
+}
+
+footer h4 {
+  margin-bottom:18px;
+  font-size:12px;
+}
+
+footer a {
+  display:block;
+  color:#aaa;
+  margin:12px 0;
+  font-size:12px;
+}
+
+footer a:hover { color:white; }
+
+.copyright {
+  border-top:1px solid #555;
+  margin-top:40px;
+  padding-top:20px;
+  text-align:center;
+  color:#aaa;
+  font-size:11px;
+}
+
+/* CART SIDEBAR */
+
+.overlay {
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:20;
+  display:none;
+}
+
+.overlay.show { display:block; }
+
+.cart-panel {
+  position:fixed;
+  right:-450px;
+  top:0;
+  width:min(420px,100%);
+  height:100%;
+  background:white;
+  z-index:30;
+  padding:25px;
+  transition:.3s;
+  display:flex;
+  flex-direction:column;
+}
+
+.cart-panel.open { right:0; }
+
+.cart-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.cart-items {
+  overflow:auto;
+  flex:1;
+}
+
+.cart-item {
+  display:flex;
+  gap:15px;
+  padding:15px 0;
+  border-bottom:1px solid #eee;
+}
+
+.cart-item img {
+  width:75px;
+  height:90px;
+  object-fit:cover;
+}
+
+.cart-item h4 {
+  font:17px 'Playfair Display',serif;
+}
+
+.qty {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-top:10px;
+}
+
+.qty button {
+  width:25px;
+  height:25px;
+  background:white;
+  border:1px solid #ddd;
+}
+
+.remove {
+  border:0;
+  background:none;
+  color:#b45b55;
+  margin-left:auto;
+}
+
+.cart-total {
+  border-top:1px solid #ddd;
+  padding-top:20px;
+}
+
+.cart-total h3 {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.cart-total .btn {
+  width:100%;
+  text-align:center;
+}
+
+/* QUICK VIEW */
+
+.modal {
+  position:fixed;
+  inset:0;
+  z-index:40;
+  display:none;
+  place-items:center;
+  padding:20px;
+}
+
+.modal.show { display:grid; }
+
+.modal-content {
+  background:white;
+  max-width:700px;
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+}
+
+.modal-content img {
+  width:100%;
+  height:400px;
+  object-fit:cover;
+}
+
+.modal-info {
+  padding:35px;
+  align-self:center;
+}
+
+.modal-info h2 {
+  font:30px 'Playfair Display',serif;
+  margin:15px 0;
+}
+
+.modal-close {
+  position:absolute;
+  right:12px;
+  top:12px;
+  background:white;
+  border:0;
+  padding:8px;
+}
+
+.toast {
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--black);
+  color:white;
+  padding:14px 25px;
+  z-index:100;
+  display:none;
+}
+
+.toast.show { display:block; }
+
+@media(max-width:900px) {
+  nav { gap:12px; }
+  .product-grid { grid-template-columns:repeat(3,1fr); }
+}
+
+@media(max-width:700px) {
+  header { height:70px; }
+  .menu-btn { display:block; }
+  nav {
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:white;
+    padding:25px;
+    flex-direction:column;
+  }
+  nav.open { display:flex; }
+  .hero { height:550px; }
+  .collections { grid-template-columns:1fr 1fr; }
+  .product-grid { grid-template-columns:repeat(2,1fr); }
+  .product-image { height:260px; }
+  .promo,.about,.contact { grid-template-columns:1fr; }
+  .promo-content { padding:35px; }
+  .testimonial-grid { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+  .modal-content { grid-template-columns:1fr; }
+  .modal-content img { height:250px; }
+  section { padding:60px 5%; }
+}
+
+@media(max-width:420px) {
+  .collections { grid-template-columns:1fr; }
+  .product-image { height:220px; }
+  .toolbar { flex-wrap:wrap; }
+  .toolbar input { width:100%; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+  Complimentary shipping on orders over ₹3,999
+</div>
+
+<header>
+  <button class="menu-btn" id="menuBtn">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <a href="#home" class="logo">AUREL</a>
+
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#shop" data-category="Men">Men</a>
+    <a href="#shop" data-category="Women">Women</a>
+    <a href="#shop" data-category="Kids">Kids</a>
+    <a href="#shop" data-category="Accessories">Accessories</a>
+    <a href="#collections">Collections</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="header-icons">
+    <button id="searchJump"><i class="fa-solid fa-search"></i></button>
+    <button id="wishlistJump"><i class="fa-regular fa-heart"></i></button>
+    <button id="cartOpen">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <span id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <small>THE ART OF GETTING DRESSED</small>
+    <h1>Discover Your Style.</h1>
+    <p>
+      Thoughtfully chosen pieces. Effortless silhouettes.
+      A wardrobe that feels entirely your own.
+    </p>
+    <a href="#shop" class="btn">Shop Now →</a>
+  </div>
+</section>
+
+<section id="collections">
+  <div class="section-heading">
+    <small>CURATED FOR YOU</small>
+    <h2>Explore Collections</h2>
+    <p>Pieces to move with you, season after season.</p>
+  </div>
+
+  <div class="collections">
+    <div class="collection">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=85" alt="Women's collection">
+      <div class="collection-text">
+        <h3>For Her</h3>
+        <a href="#shop" data-category="Women">Explore Women</a>
+      </div>
+    </div>
+
+    <div class="collection">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85" alt="New fashion">
+      <div class="collection-text">
+        <h3>New Season</h3>
+        <a href="#shop">Discover More</a>
+      </div>
+    </div>
+
+    <div class="collection">
+      <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=800&q=85" alt="Men's collection">
+      <div class="collection-text">
+        <h3>For Him</h3>
+        <a href="#shop" data-category="Men">Explore Men</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="section-heading">
+    <small>THE AUREL EDIT</small>
+    <h2>Trending Products</h2>
+    <p>Everyday icons and new favourites.</p>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="All">All</button>
+    <button class="filter-btn" data-filter="Women">Women</button>
+    <button class="filter-btn" data-filter="Men">Men</button>
+    <button class="filter-btn" data-filter="Kids">Kids</button>
+    <button class="filter-btn" data-filter="Accessories">Accessories</button>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="searchInput" placeholder="Search products...">
+    <select id="sortSelect">
+      <option value="featured">Featured</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+      <option value="popular">Popularity</option>
+    </select>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="promo">
+  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85" alt="Fashion editorial">
+  <div class="promo-content">
+    <small>THE NEW COLLECTION</small>
+    <h2>Quiet Confidence. Lasting Style.</h2>
+    <p>
+      Meet the pieces that make getting dressed feel simple.
+      Beautiful fabrics, considered details and timeless designs.
+    </p>
+    <a href="#shop" class="btn">Shop New Arrivals</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" alt="AUREL fashion">
+    <div>
+      <small>OUR STORY</small>
+      <h2>Less, But Better. Always.</h2>
+      <p>
+        AUREL is built around a simple idea: style should feel personal,
+        not complicated. We bring together modern essentials,
+        thoughtful textures and versatile shapes.
+      </p>
+      <p>
+        We believe in buying with intention, wearing with confidence
+        and finding joy in the details.
+      </p>
+      <a href="#collections" class="btn">Discover Our World</a>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="section-heading">
+    <small>KIND WORDS</small>
+    <h2>Customer Reviews</h2>
+  </div>
+
+  <div class="testimonial-grid">
+    <div class="testimonial">
+      <div class="rating">★★★★★</div>
+      <p>Beautiful quality and thoughtful details. My new favourite store.</p>
+      <strong>— Ananya R.</strong>
+    </div>
+
+    <div class="testimonial">
+      <div class="rating">★★★★★</div>
+      <p>The fit and fabric are amazing. Everything feels premium.</p>
+      <strong>— Meera S.</strong>
+    </div>
+
+    <div class="testimonial">
+      <div class="rating">★★★★★</div>
+      <p>Timeless, versatile and genuinely comfortable.</p>
+      <strong>— Riya K.</strong>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <small>A NOTE FROM AUREL</small>
+  <h2>Good Things, Occasionally.</h2>
+  <p>Subscribe for new arrivals and exclusive updates.</p>
+
+  <form id="newsletterForm">
+    <input type="email" id="newsletterEmail" placeholder="Your email address" required>
+    <button type="submit">Subscribe →</button>
+  </form>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <div>
+      <small>WE'RE LISTENING</small>
+      <h2>Let's Talk.</h2>
+      <p>Questions about an order or product? Send us a message.</p>
+      <p>hello@aurel.example</p>
+      <p>Hyderabad, India</p>
+    </div>
+
+    <form id="contactForm">
+      <input type="text" id="contactName" placeholder="Your Name" required minlength="2">
+      <input type="email" id="contactEmail" placeholder="Your Email" required>
+      <input type="text" id="contactSubject" placeholder="Subject" required>
+      <textarea id="contactMessage" placeholder="Your Message" required minlength="10"></textarea>
+      <button class="btn" type="submit">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>AUREL</h3>
+      <p>Considered fashion for the way you live.</p>
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">Facebook</a>
+    </div>
+
+    <div>
+      <h4>EXPLORE</h4>
+      <a href="#shop">New Arrivals</a>
+      <a href="#shop">Best Sellers</a>
+      <a href="#collections">Collections</a>
+      <a href="#about">Our Story</a>
+    </div>
+
+    <div>
+      <h4>CUSTOMER CARE</h4>
+      <a href="#contact">Contact Us</a>
+      <a href="#contact">Shipping</a>
+      <a href="#contact">Returns</a>
+      <a href="#contact">FAQs</a>
+    </div>
+
+    <div>
+      <h4>SHOP</h4>
+      <a href="#shop">Women</a>
+      <a href="#shop">Men</a>
+      <a href="#shop">Kids</a>
+      <a href="#shop">Accessories</a>
+    </div>
+  </div>
+
+  <div class="copyright">
+    © 2026 AUREL. All Rights Reserved.
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>Your Shopping Bag</h2>
+    <button id="cartClose">✕</button>
+  </div>
+
+  <div class="cart-items" id="cartItems"></div>
+
+  <div class="cart-total">
+    <h3><span>Subtotal</span><span id="cartSubtotal">₹0</span></h3>
+    <button class="btn" id="checkoutBtn">Continue to Checkout</button>
+  </div>
+</aside>
+
+<div class="modal" id="quickModal">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose">✕</button>
+    <img id="modalImage" src="" alt="Product">
+    <div class="modal-info">
+      <small id="modalCategory"></small>
+      <h2 id="modalName"></h2>
+      <h3 id="modalPrice"></h3>
+      <p id="modalDescription"></p>
+      <button class="btn" id="modalAdd">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  {
+    id:1,name:"Everyday Blazer",category:"Women",
+    price:4290,old:5490,rating:4.9,popularity:98,
+    image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=85",
+    description:"Beautifully tailored blazer with a relaxed silhouette."
+  },
+  {
+    id:2,name:"Linen Shirt",category:"Men",
+    price:2490,old:0,rating:4.8,popularity:95,
+    image:"https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=85",
+    description:"Lightweight linen with a comfortable and breathable feel."
+  },
+  {
+    id:3,name:"Midi Dress",category:"Women",
+    price:3890,old:4590,rating:4.9,popularity:92,
+    image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=85",
+    description:"Modern midi dress with an elegant silhouette."
+  },
+  {
+    id:4,name:"Leather Tote",category:"Accessories",
+    price:3290,old:0,rating:4.7,popularity:87,
+    image:"https://images.unsplash.com/photo-1590870622320-7f7a6e5c1d1c?auto=format&fit=crop&w=800&q=85",
+    description:"Spacious everyday handbag with timeless appeal."
+  },
+  {
+    id:5,name:"Cotton Trousers",category:"Men",
+    price:2790,old:3490,rating:4.8,popularity:90,
+    image:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=85",
+    description:"Comfortable cotton trousers with clean tailoring."
+  },
+  {
+    id:6,name:"Knit Cardigan",category:"Women",
+    price:3190,old:0,rating:4.6,popularity:80,
+    image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=85",
+    description:"Soft knit cardigan for effortless layering."
+  },
+  {
+    id:7,name:"Kids Backpack",category:"Kids",
+    price:1690,old:1990,rating:4.8,popularity:84,
+    image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85",
+    description:"Lightweight backpack for little adventures."
+  },
+  {
+    id:8,name:"Gold Earrings",category:"Accessories",
+    price:1290,old:0,rating:4.9,popularity:96,
+    image:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85",
+    description:"Minimal gold-tone earrings for an elegant finish."
+  },
+  {
+    id:9,name:"Denim Jacket",category:"Men",
+    price:3590,old:4290,rating:4.7,popularity:78,
+    image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85",
+    description:"Timeless denim jacket with a modern fit."
+  },
+  {
+    id:10,name:"Little Days Set",category:"Kids",
+    price:1890,old:0,rating:4.8,popularity:75,
+    image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=85",
+    description:"Comfortable everyday set for children."
+  },
+  {
+    id:11,name:"Sunglasses",category:"Accessories",
+    price:1490,old:1890,rating:4.6,popularity:82,
+    image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=85",
+    description:"Versatile sunglasses for sunny days."
+  },
+  {
+    id:12,name:"Knit Polo",category:"Men",
+    price:2290,old:0,rating:4.7,popularity:88,
+    image:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=85",
+    description:"Refined casual polo with soft knit texture."
+  }
+];
+
+const money = n => "₹" + n.toLocaleString("en-IN");
+
+let cart = JSON.parse(localStorage.getItem("aurel-cart") || "[]");
+let wishlist = JSON.parse(localStorage.getItem("aurel-wishlist") || "[]");
+let activeFilter = "All";
+let searchTerm = "";
+let sortMode = "featured";
+let currentModal = null;
+
+const $ = selector => document.querySelector(selector);
+
+function saveData() {
+  localStorage.setItem("aurel-cart",JSON.stringify(cart));
+  localStorage.setItem("aurel-wishlist",JSON.stringify(wishlist));
+}
+
+function showToast(message) {
+  const t = $("#toast");
+  t.textContent = message;
+  t.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+function renderProducts() {
+  let list = products.filter(p =>
+    (activeFilter === "All" || p.category === activeFilter) &&
+    (p.name.toLowerCase().includes(searchTerm) ||
+     p.category.toLowerCase().includes(searchTerm))
+  );
+
+  if(sortMode === "low") list.sort((a,b)=>a.price-b.price);
+  if(sortMode === "high") list.sort((a,b)=>b.price-a.price);
+  if(sortMode === "popular") list.sort((a,b)=>b.popularity-a.popularity);
+
+  $("#productGrid").innerHTML = list.length ? list.map(p=>`
+    <div class="product-card">
+      <div class="product-image">
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
+
+        <button class="wishlist ${wishlist.includes(p.id)?"active":""}"
+          data-wish="${p.id}">
+          <i class="${wishlist.includes(p.id)?"fa-solid":"fa-regular"} fa-heart"></i>
+        </button>
+
+        <button class="quick" data-quick="${p.id}">
+          Quick View
+        </button>
+      </div>
+
+      <div class="product-info">
+        <small>${p.category}</small>
+        <h3>${p.name}</h3>
+        <div class="rating">★★★★★ (${p.rating})</div>
+
+        <div class="price-row">
+          <div class="price">
+            ${money(p.price)}
+            ${p.old ? `<span class="old-price">${money(p.old)}</span>` : ""}
+          </div>
+
+          <button class="add-cart" data-add="${p.id}">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join("") : "<p>No products found.</p>";
+}
+
+function renderCart() {
+  const count = cart.reduce((n,i)=>n+i.qty,0);
+  $("#cartCount").textContent = count;
+
+  $("#cartItems").innerHTML = cart.length ? cart.map(item=>{
+    const p = products.find(x=>x.id===item.id);
+
+    return `
+      <div class="cart-item">
+        <img src="${p.image}" alt="${p.name}">
+
+        <div>
+          <h4>${p.name}</h4>
+          <p>${money(p.price)}</p>
+
+          <div class="qty">
+            <button data-qty="${p.id}" data-change="-1">−</button>
+            <span>${item.qty}</span>
+            <button data-qty="${p.id}" data-change="1">+</button>
+          </div>
+        </div>
+
+        <button class="remove" data-remove="${p.id}">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </div>
+    `;
+  }).join("") : "<p>Your cart is empty.</p>";
+
+  const total = cart.reduce((n,i)=>
+    n+products.find(p=>p.id===i.id).price*i.qty,0
+  );
+
+  $("#cartSubtotal").textContent = money(total);
+}
+
+function addToCart(id) {
+  const item = cart.find(x=>x.id===id);
+
+  if(item) item.qty++;
+  else cart.push({id,qty:1});
+
+  saveData();
+  renderCart();
+  showToast("Product added to cart!");
+}
+
+function toggleWishlist(id) {
+  if(wishlist.includes(id)) {
+    wishlist = wishlist.filter(x=>x!==id);
+    showToast("Removed from wishlist");
+  } else {
+    wishlist.push(id);
+    showToast("Added to wishlist");
+  }
+
+  saveData();
+  renderProducts();
+}
+
+function openCart() {
+  $("#overlay").classList.add("show");
+  $("#cartPanel").classList.add("open");
+}
+
+function closePanels() {
+  $("#overlay").classList.remove("show");
+  $("#cartPanel").classList.remove("open");
+  $("#quickModal").classList.remove("show");
+}
+
+function openQuickView(id) {
+  const p = products.find(x=>x.id===id);
+  currentModal = id;
+
+  $("#modalImage").src = p.image;
+  $("#modalName").textContent = p.name;
+  $("#modalCategory").textContent = p.category;
+  $("#modalPrice").textContent = money(p.price);
+  $("#modalDescription").textContent = p.description;
+
+  $("#overlay").classList.add("show");
+  $("#quickModal").classList.add("show");
+}
+
+$("#productGrid").addEventListener("click",e=>{
+  const add = e.target.closest("[data-add]");
+  const wish = e.target.closest("[data-wish]");
+  const quick = e.target.closest("[data-quick]");
+
+  if(add) addToCart(Number(add.dataset.add));
+  if(wish) toggleWishlist(Number(wish.dataset.wish));
+  if(quick) openQuickView(Number(quick.dataset.quick));
+});
+
+$("#filters").addEventListener("click",e=>{
+  const button = e.target.closest("[data-filter]");
+  if(!button) return;
+
+  activeFilter = button.dataset.filter;
+
+  document.querySelectorAll(".filter-btn").forEach(b=>
+    b.classList.toggle("active",b===button)
+  );
+
+  renderProducts();
+});
+
+$("#searchInput").addEventListener("input",e=>{
+  searchTerm = e.target.value.toLowerCase().trim();
+  renderProducts();
+});
+
+$("#sortSelect").addEventListener("change",e=>{
+  sortMode = e.target.value;
+  renderProducts();
+});
+
+$("#cartItems").addEventListener("click",e=>{
+  const qty = e.target.closest("[data-qty]");
+  const remove = e.target.closest("[data-remove]");
+
+  if(qty) {
+    const item = cart.find(x=>x.id===Number(qty.dataset.qty));
+    item.qty += Number(qty.dataset.change);
+
+    if(item.qty<=0) {
+      cart = cart.filter(x=>x.id!==item.id);
+    }
+
+    saveData();
+    renderCart();
+  }
+
+  if(remove) {
+    cart = cart.filter(x=>x.id!==Number(remove.dataset.remove));
+    saveData();
+    renderCart();
+    showToast("Product removed");
+  }
+});
+
+$("#cartOpen").addEventListener("click",openCart);
+$("#cartClose").addEventListener("click",closePanels);
+$("#overlay").addEventListener("click",closePanels);
+$("#modalClose").addEventListener("click",closePanels);
+
+$("#modalAdd").addEventListener("click",()=>{
+  if(currentModal) addToCart(currentModal);
+  closePanels();
+});
+
+$("#menuBtn").addEventListener("click",()=>{
+  $("#nav").classList.toggle("open");
+});
+
+$("#nav").querySelectorAll("a").forEach(a=>{
+  a.addEventListener("click",()=>$("#nav").classList.remove("open"));
+});
+
+document.querySelectorAll("[data-category]").forEach(a=>{
+  a.addEventListener("click",()=>{
+    const category = a.dataset.category;
+    activeFilter = category;
+
+    document.querySelectorAll(".filter-btn").forEach(b=>
+      b.classList.toggle("active",b.dataset.filter===category)
+    );
+
+    renderProducts();
+  });
+});
+
+$("#searchJump").addEventListener("click",()=>{
+  $("#shop").scrollIntoView({behavior:"smooth"});
+  setTimeout(()=>$("#searchInput").focus(),400);
+});
+
+$("#wishlistJump").addEventListener("click",()=>{
+  const item = products.find(p=>wishlist.includes(p.id));
+
+  if(item) openQuickView(item.id);
+  else showToast("Your wishlist is empty");
+});
+
+$("#checkoutBtn").addEventListener("click",()=>{
+  showToast("Demo checkout. Payment integration required.");
+});
+
+$("#newsletterForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  if(e.target.reportValidity()) {
+    showToast("Thank you for subscribing!");
+    e.target.reset();
+  }
+});
+
+$("#contactForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  if(e.target.reportValidity()) {
+    showToast("Message submitted in demo mode!");
+    e.target.reset();
+  }
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") closePanels();
+});
+
+renderProducts();
+renderCart();
+</script>
+
+</body>
+</html>
